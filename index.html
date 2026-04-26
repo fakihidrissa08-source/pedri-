@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Elimu Bora - Jukwaa la Kujifunza Kwa E-Learning</title>
+    <!-- Font Awesome 6 (Free Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins & Open Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(145deg, #f4f9ff 0%, #e8f0fe 100%);
+            color: #1a2c3e;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .logo, .nav-links a, .btn, .section-title {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b3d, #1b7e9f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            color: #1b7e9f;
+            background: none;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2c3e50;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #1b7e9f;
+        }
+
+        .btn-register-nav {
+            background: #1b7e9f;
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: white !important;
+            box-shadow: 0 5px 10px rgba(27,126,159,0.2);
+        }
+
+        .btn-register-nav:hover {
+            background: #0e5c77;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 70px 0 50px;
+            background: linear-gradient(120deg, #eef5fc 0%, #ffffff 100%);
+        }
+
+        .hero .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0a2a3b;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #2c5368;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #1b7e9f;
+            color: white;
+            box-shadow: 0 8px 16px rgba(27,126,159,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #0e5c77;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid #1b7e9f;
+            color: #1b7e9f;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #1b7e9f;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+            position: relative;
+            color: #1a3b4c;
+        }
+
+        .section-title:after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background: #1b7e9f;
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        .courses-section {
+            padding: 70px 0;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #1b7e9f;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .video-card:hover .image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .card-info {
+            padding: 20px 20px 25px;
+        }
+
+        .card-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .card-info p {
+            color: #5a6e7c;
+            font-size: 0.9rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-weight: 500;
+            color: #1b7e9f;
+        }
+
+        .subjects-section {
+            padding: 70px 0;
+            background: #ffffffd9;
+            border-radius: 48px;
+            margin: 20px 0;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .subject-card {
+            background: white;
+            border-radius: 32px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(27,126,159,0.15);
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(27,126,159,0.15);
+            border-color: #1b7e9f;
+        }
+        
+        .subject-icon {
+            font-size: 3rem;
+            color: #1b7e9f;
+            margin-bottom: 20px;
+        }
+        
+        .subject-card h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f2b3d;
+        }
+        
+        .subject-card p {
+            color: #526e7c;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        
+        .subject-badge {
+            display: inline-block;
+            background: #e9f5f9;
+            color: #1b7e9f;
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .register-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7fc 100%);
+            padding: 70px 0;
+            border-radius: 40px 40px 0 0;
+            margin-top: 20px;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px 35px;
+            border-radius: 48px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(27,126,159,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #1a3b4c;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 60px;
+            border: 1px solid #cbdde6;
+            font-family: 'Open Sans', sans-serif;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1b7e9f;
+            box-shadow: 0 0 0 3px rgba(27,126,159,0.2);
+        }
+
+        .register-btn {
+            width: 100%;
+            background: #1b7e9f;
+            border: none;
+            color: white;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .register-btn:hover {
+            background: #0e5c77;
+            transform: scale(1.01);
+        }
+
+        .success-message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 40px;
+            background: #dff0e3;
+            color: #1f7840;
+            font-weight: 600;
+            display: none;
+        }
+
+        footer {
+            background: #0c2b38;
+            color: #d0e2ed;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content p {
+            margin: 10px 0;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #d0e2ed;
+            margin: 0 12px;
+            font-size: 1.5rem;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: #1b7e9f;
+            transform: translateY(-3px);
+        }
+
+        .contact-info {
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .contact-info i {
+            margin-right: 8px;
+            color: #1b7e9f;
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> ElimuBora
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Nyumbani</a></li>
+            <li><a href="#courses">Masomo ya Video</a></li>
+            <li><a href="#subjectsList">Taaluma Zetu</a></li>
+            <li><a href="#register" id="registerNavLink">Usajili</a></li>
+            <li><a href="#" class="btn-register-nav" id="navCtaBtn">Jiunge Sasa</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Jifunze Digitali, <br> Pata Maarifa Bila Mipaka</h1>
+            <p>ElimuBora inatoa mbinu bunifu za kujifunza mtandaoni. Furahia masomo yetu yanayowezesha wanafunzi wote kufikia ubora wa juu.</p>
+            <div class="hero-buttons">
+                <a href="#courses" class="btn btn-primary"><i class="fas fa-play-circle"></i> Anza Kusoma</a>
+                <a href="#register" class="btn btn-outline"><i class="fas fa-user-plus"></i> Jiunge Hivi Punde</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://placehold.co/600x400/DAF0F7/1b7e9f?text=E-Learning+Experience" alt="Elearning illustration">
+        </div>
+    </div>
+</section>
+
+<!-- Masomo kwa Picha (Badala ya Video) -->
+<section id="courses" class="courses-section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-image"></i> Masomo Yetu (Picha)</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="image-wrapper">
+                    <img src="https://placehold.co/600x400/1b7e9f/white?text=HTML+%26+CSS" alt="HTML and CSS Course">
+                </div>
+                <div class="card-info">
+                    <h3>Misingi ya HTML & CSS</h3>
+                    <p>Jifunze kuunda tovuti za kisasa na muundo mzuri wa kurasa.</p>
+                    <div class="course-meta"><span><i class="far fa-clock"></i> Saa 4</span><span><i class="fas fa-code"></i> Mwanzo hadi Ustadi</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="image-wrapper">
+                    <img src="https://placehold.co/600x400/0e5c77/white?text=JavaScript" alt="JavaScript Course">
+                </div>
+                <div class="card-info">
+                    <h3>JavaScript kwa Vitendo</h3>
+                    <p>Iwezesha kurasa zako na ujenge mifumo shupavu inayofanya kazi.</p>
+                    <div class="course-meta"><span><i class="far fa-clock"></i> Saa 6</span><span><i class="fas fa-laptop-code"></i> Project Based</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="image-wrapper">
+                    <img src="https://placehold.co/600x400/1b7e9f/white?text=UI+%26+UX+Design" alt="UI UX Design">
+                </div>
+                <div class="card-info">
+                    <h3>Buni User Experience Bora</h3>
+                    <p>Sanaa ya kubuni vivutio na matumizi rahisi kwa watumiaji.</p>
+                    <div class="course-meta"><span><i class="far fa-clock"></i> Saa 3.5</span><span><i class="fas fa-palette"></i> Vitendo</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MASOMO ZAIDI -->
+<section id="subjectsList" class="subjects-section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-book-open"></i> Masomo Yetu ya Kitaaluma</h2>
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <div class="subject-icon"><i class="fas fa-flask"></i></div>
+                <h3>Chemistry</h3>
+                <p>Majibu ya kemikali, muundo wa vitu na uchambuzi wa kisayansi.</p>
+                <span class="subject-badge">Kwa wanafunzi wote</span>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon"><i class="fas fa-language"></i></div>
+                <h3>English</h3>
+                <p>Sarufi, uandishi, na mawasiliano ya kisasa kwa ufasaha.</p>
+                <span class="subject-badge">Lugha & Fasihi</span>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon"><i class="fas fa-calculator"></i></div>
+                <h3>Mathematics</h3>
+                <p>Aljebra, hesabu, jiometri, na ujanja wa kutatua matatizo.</p>
+                <span class="subject-badge">Msingi na Advanced</span>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon"><i class="fas fa-dna"></i></div>
+                <h3>Biology</h3>
+                <p>Muundo wa viumbe, mwili wa binadamu, mazingira na urithi.</p>
+                <span class="subject-badge">Sayansi Hai</span>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon"><i class="fas fa-atom"></i></div>
+                <h3>Physics</h3>
+                <p>Nguvu, mwendo, nishati, na fizikia ya kisasa kwa vitendo.</p>
+                <span class="subject-badge">Majibu na Majaribio</span>
+            </div>
+            <div class="subject-card">
+                <div class="subject-icon"><i class="fas fa-microchip"></i></div>
+                <h3>ICS</h3>
+                <p>Teknolojia ya habari, mifumo ya kompyuta, mitandao na usalama.</p>
+                <span class="subject-badge">ICT na Programu</span>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="#register" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Jisajili upate masomo yote</a>
+        </div>
+    </div>
+</section>
+
+<!-- Registration Section - MIFANO IMENDOLEWA KABISA -->
+<section id="register" class="register-section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-edit"></i> Jisajili Sasa</h2>
+        <div class="form-container">
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Jina Kamili</label>
+                    <input type="text" id="fullname" placeholder="" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Barua pepe</label>
+                    <input type="email" id="email" placeholder="" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone-alt"></i> Nambari ya Simu</label>
+                    <input type="tel" id="phone" placeholder="" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Nenosiri</label>
+                    <input type="password" id="password" placeholder="" required>
+                </div>
+                <button type="submit" class="register-btn"><i class="fas fa-paper-plane"></i> Jiunge na ElimuBora</button>
+                <div id="formSuccessMsg" class="success-message">
+                    <i class="fas fa-check-circle"></i> Asante! Usajili wako umefanikiwa. Tutakwasiliana.
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-content">
+        <p><i class="fas fa-heart" style="color:#ffb347;"></i> ElimuBora - Kuleta Ubora wa Kujifunza Kwa Kila Mwanafunzi</p>
+        <div class="contact-info">
+            <p><i class="fas fa-phone-alt"></i> Wasiliana Nasi: 0629877334</p>
+        </div>
+        <div class="social-links">
+            <a href="https://instagram.com/fakih_pedri.8" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>Instagram: <strong>@fakih_pedri.8</strong> | Simu: <strong>0629877334</strong></p>
+        <p>© 2025 ElimuBora E-Learning | Anwani: Dar es Salaam, Tanzania</p>
+    </div>
+</footer>
+
+<script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === "#") return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.pushState(null, null, targetId);
+            }
+        });
+    });
+
+    // Registration form handling
+    const regForm = document.getElementById('registrationForm');
+    const successDiv = document.getElementById('formSuccessMsg');
+
+    regForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const fullname = document.getElementById('fullname').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const password = document.getElementById('password').value.trim();
+
+        if (fullname === "") {
+            alert("Tafadhali ingiza jina lako kamili.");
+            return;
+        }
+        if (email === "") {
+            alert("Tafadhali ingiza barua pepe yako.");
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            alert("Tafadhali ingiza barua pepe sahihi (mfano: jina@domain.com).");
+            return;
+        }
+        if (phone === "") {
+            alert("Ingiza namba yako ya simu kwa usajili.");
+            return;
+        }
+        if (password.length < 6) {
+            alert("Nenosiri lazima liwe na angalau herufi 6.");
+            return;
+        }
+
+        successDiv.style.display = "block";
+        regForm.reset();
+
+        setTimeout(() => {
+            successDiv.style.display = "none";
+        }, 5000);
+
+        successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        console.log("Usajili umefanikiwa:", { fullname, email, phone });
+    });
+
+    // Nav active state
+    const sections = document.querySelectorAll('section, .hero');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        const scrollPos = window.scrollY + 150;
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+        if (window.scrollY < 200) current = '';
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href').substring(1);
+            if (href === current) {
+                link.classList.add('active');
+            } else if (current === '' && link.getAttribute('href') === '#') {
+                link.classList.add('active');
+            }
+        });
+    });
+    
+    const styleActive = document.createElement('style');
+    styleActive.textContent = `.nav-links a.active { color: #1b7e9f; border-bottom: 2px solid #1b7e9f; }`;
+    document.head.appendChild(styleActive);
+    
+    const registerBtnNav = document.getElementById('registerNavLink');
+    const ctaBtn = document.getElementById('navCtaBtn');
+    if(registerBtnNav) {
+        registerBtnNav.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+    if(ctaBtn) {
+        ctaBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+    
+    console.log("ElimuBora imepakia vizuri! Mfano zote zimeondolewa kwenye usajili.");
+</script>
+</body>
+</html>
